@@ -1,6 +1,7 @@
 package edu.pe.cibertec.steps;
 
 import edu.pe.cibertec.config.AppiumConfig;
+import edu.pe.cibertec.pages.HomePage;
 import edu.pe.cibertec.pages.LoginPage;
 import io.appium.java_client.android.AndroidDriver;
 import io.cucumber.java.After;
@@ -9,22 +10,24 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import org.junit.jupiter.api.Assertions;
 
 public class LoginSteps {
-
     private static AndroidDriver driver;
     private static LoginPage loginPage;
+    private static HomePage homePage;
 
     @Before
     public void setUp(){
         System.out.println("INICIANDO DRIVER y PAGE OBJECTS");
         driver = AppiumConfig.getDriver();
         loginPage = new LoginPage(driver);
+        homePage = new HomePage(driver);
         System.out.println("DRIVER INICIADO: " + (driver!=null));
         System.out.println("LOGIN PAGE INICIADO:" + (loginPage!=null));
     }
 
-    @After
+    @After("@login")
     public void tearDown(){
         System.out.println("CERRANDO DRIVER");
         AppiumConfig.quitDriver();
@@ -34,7 +37,7 @@ public class LoginSteps {
 
     @Given("que el usuario esta en la pantalla de login")
     public void queElUsuarioEstaEnLaPantallaDeLogin(){
-        System.out.println("USUARIO EN PANTALLA LOGIN");
+        Assertions.assertTrue(loginPage.isDisplayed());
     }
 
     @When("ingresa el email {string}")
@@ -54,11 +57,11 @@ public class LoginSteps {
 
     @Then("deberia acceder a la pantalla principal")
     public void deberiaAccederALaPantallaPrincipal(){
-        System.out.println("VALIDANDO ACCESO PANTALLA PRINCIPAL");
+        Assertions.assertTrue(homePage.isHomePageDisplayed());
     }
 
     @Then("deberia ver un mensaje de error")
     public void deberiaVerUnMensajeDeError(){
-        System.out.println("VALIDANDO MENSAJE DE ERROR");
+        Assertions.assertTrue(loginPage.ErrorMessageDisplayed());
     }
 }

@@ -61,7 +61,7 @@ public class LogoutSteps {
     @Then("deberia regresar a la pantalla de login")
     public void regresarALogin(){
         Assertions.assertTrue(
-                loginPage.isLoginDisplayed(),
+                loginPage.isLoginPageDisplayed(),
                 "ERROR: No se regresó a la pantalla de login"
         );
     }

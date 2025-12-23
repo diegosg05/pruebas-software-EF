@@ -19,7 +19,7 @@ public class CatalogSteps {
     private HomePage homePage;
     private CatalogPage catalogPage;
 
-    @Before("@catalogo")
+    @Before
     public void setUp(){
         driver = AppiumConfig.getDriver();
         loginPage = new LoginPage(driver);
@@ -40,8 +40,6 @@ public class CatalogSteps {
                 "ERROR: No se pudo iniciar sesión"
         );
     }
-
-
 
     @When("navega al catalogo de productos")
     public void navegaAlCatalogo(){
