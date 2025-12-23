@@ -65,4 +65,12 @@ public class CartPage {
     public void goBack(){
         this.driver.navigate().back();
     }
+
+    public void clickProceed() {
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        AppiumBy.xpath("//android.widget.TextView[@text=\"Proceder al Pago\"]")
+                )
+        ).click();
+    }
 }

@@ -82,4 +82,12 @@ public class HomePage {
         searchField.sendKeys(productoName);
     }
 
+    public void addFirstProductToCart() {
+        wait.until(
+                ExpectedConditions.elementToBeClickable(
+                        AppiumBy.androidUIAutomator("new UiSelector().className(\"android.widget.Button\").instance(0)")
+                )
+        ).click();
+    }
+
 }

@@ -61,6 +61,13 @@ public class LoginPage {
         clickLoginButton();
     }
 
-
+    public boolean isLoginDisplayed(){
+        try {
+            getLoginButton().isDisplayed();
+            return true;
+        } catch (Exception e){
+            return false;
+        }
+    }
 
 }
